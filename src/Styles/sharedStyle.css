@@ -1,0 +1,325 @@
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  backdrop-filter: blur(4px);
+  background-color: rgba(0, 0, 0, 0.4); /* dark transparent overlay */
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-icon {
+  width: 80px;
+  height: 80px;
+  border: 8px solid #00ffcc;
+  border-top: 8px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite, glow 0.5s ease-in-out infinite alternate;
+  box-shadow: 0 0 15px #00ffcc;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc;
+  }
+  100% {
+    box-shadow: 0 0 25px #00ffcc, 0 0 40px #00ffcc;
+  }
+}
+
+.error-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  backdrop-filter: blur(4px);
+  background-color: rgba(255, 0, 0, 0.1); /* light red transparent overlay */
+  z-index: 10000;
+  
+  align-items: center;
+  justify-content: center;
+}
+
+.error-box {
+  position: relative;
+  background-color: #fff5f5;
+  border: 2px solid #ff4d4f;
+  color: #b30000;
+  padding: 20px 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+  animation: fadeInUp 0.3s ease-out;
+  max-width: 400px;
+  min-height: 100px;
+  text-align: center;
+  font-weight: bold;
+  display: flex;
+  p {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.error-close {
+  position: absolute;
+  top: 0px;
+  right: 12px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #b30000;
+  transition: transform 0.2s;
+}
+
+.error-close:hover {
+  transform: scale(1.2);
+  color: #ff0000;
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ---------------Header Model Style ------------------------ */
+
+/* Header Wrapper */
+
+.horizontalNavbar {
+
+
+  width: 95%;
+  place-self: end;
+  transition: width 0.3s ease-in-out;
+}
+.collapsedHorizontalNavbar {
+  width: 82%;
+}
+.headerWrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e1e1e1;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+
+  .BrandName h2 {
+    gap: 5px;
+    svg {
+      margin-top: 0.15rem;
+    }
+  }
+}
+
+/* Brand */
+.BrandName h2 {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #2c3e50;
+}
+
+/* Profile Section */
+.Profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  cursor: pointer;
+}
+
+.ProfileIcon {
+  display: flex;
+  align-items: center;
+  font-size: 1.7rem;
+}
+
+.ProfileName {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: #333;
+}
+
+.ProfileDropDown {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.profileDropDownItems {
+  position: absolute;
+  top: 40px;
+  right: -10px;
+  background-color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  width: 140px;
+  overflow: hidden;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.2s ease-in-out;
+  z-index: 999;
+  button {
+    all: unset;
+  }
+}
+
+.profileDropDownItems.open {
+  transform: scaleY(1);
+}
+
+/* Dropdown Items */
+.profileDropDownItems div {
+  border-bottom: 1px solid #d3d3d3;
+}
+
+.profileDropDownItems button {
+  padding-left: 1rem;
+  width: 10rem;
+  height: 2.5rem;
+
+  color: #333;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.profileDropDownItems div:last-child {
+  border-bottom: none;
+}
+
+.profileDropDownItems div:hover {
+  background-color: #f0f0f0;
+}
+/* .p-tooltip .p-tooltip-text,.p-tooltip-arrow{
+  background-color: #fedf30 ;
+  border-bottom-color: #80878e;
+
+
+} */
+
+.p-tooltip-text {
+  padding: 0.5rem;
+  font-size: small;
+}
+
+/* Footer Model  */
+
+.footerModelWrap {
+  color: white;
+  position: fixed;
+  width: 100%;
+  z-index: 50;
+  bottom: 0;
+  padding: 0.3rem;
+  background-color: #3675c3;
+  text-align: center;
+}
+
+
+/* Confirm Delete Model */
+/* ConfirmDeleteModel.css */
+
+.delete-confirm-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4); /* dark transparent backdrop */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* make sure it’s above other UI */
+}
+
+.delete-confirm-content {
+  background-color: #ffffff;
+  padding: 2rem 1.5rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: scaleIn 0.2s ease-in-out;
+}
+
+.delete-confirm-content p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.delete-confirm-buttons {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+.confirm-button,
+.cancel-button {
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.confirm-button {
+  background-color: #f32c25;
+  color: white;
+}
+
+.confirm-button:hover {
+  background-color: #c9302c;
+}
+
+.cancel-button {
+  background-color: #dad9d9;
+  color: #333;
+}
+
+.cancel-button:hover {
+  background-color: #e0e0e0;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

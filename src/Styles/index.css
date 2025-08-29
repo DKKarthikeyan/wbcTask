@@ -1,0 +1,369 @@
+@import "tailwindcss";
+
+@layer components {
+  .flex-center {
+    @apply flex justify-center items-center;
+  }
+
+  .GridHeader {
+    @apply bg-[#F9F7F7] text-[#112D4E] font-semibold border-b border-gray-200;
+  }
+}
+
+/* // Color palette constants
+const COLORS = {
+  primary: "#F9F7F7", // Light gray/white
+  secondary: "#DBE2EF", // Light blue
+  accent: "#3F72AF", // Medium blue
+  dark: "#112D4E", // Dark blue
+} as const; */
+
+/* PrimeReact DataTable customizations */
+
+.gridTableTitle {
+  position: relative;
+  &:hover {
+    .gridTableTitleButtons {
+      opacity: 1;
+    }
+  }
+}
+
+.p-breadcrumb {
+  padding: 0;
+  background-color: inherit;
+  border: 0px;
+}
+.p-breadcrumb-home .p-menuitem-text {
+  color: #0055ff;
+}
+
+.gridTableRow {
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  &:hover {
+    background-color: #dbe7ff;
+  }
+}
+.gridTableTitleButtons {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+  button {
+    border-radius: 50%;
+  }
+  transition: all 0.3s ease-in-out;
+}
+
+.p-column-filter-operator {
+  display: none;
+}
+
+.p-column-filter-overlay-menu
+  .p-column-filter-constraint
+  .p-column-filter-matchmode-dropdown {
+  display: none;
+}
+.p-column-filter-menu-button:hover {
+  background-color: black;
+}
+.p-column-filter-menu-button.p-column-filter-menu-button-active {
+  background-color: black;
+}
+.p-column-filter-menu-button.p-column-filter-menu-button-open,
+.p-column-filter-menu-button.p-column-filter-menu-button-open:hover {
+  background-color: black;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  background-color: #3675c3;
+  padding: 0.1rem 1rem;
+  color: white;
+}
+.p-column-filter-menu-button {
+  color: inherit;
+}
+.p-datatable .p-sortable-column .p-sortable-column-icon {
+  color: inherit;
+}
+
+.p-column-filter-overlay-menu .p-column-filter-add-rule {
+  display: none;
+}
+
+.p-column-filter-overlay-menu .p-column-filter-buttonbar {
+  padding: 0rem 1.25rem 1.25rem 1.25rem;
+}
+
+.p-dropdown .p-dropdown-trigger {
+  width: 2rem;
+}
+
+.p-tooltip .p-tooltip-text {
+  background-color: black;
+}
+
+.p-paginator .p-dropdown {
+  height: 2rem;
+}
+.p-paginator {
+  padding: 0rem 1rem;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+  background-color: #bedafd;
+}
+
+.p-paginator .p-dropdown .p-dropdown-label {
+  padding: 3px 0px 5px 7px;
+}
+.p-paginator .p-paginator-pages .p-paginator-page {
+  height: 2rem;
+  min-width: 2rem;
+}
+.custom-datatable {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+body {
+  width: 100%;
+}
+main {
+  position: relative;
+  z-index: 1;
+}
+
+main::before {
+  content: "";
+  position: fixed;
+  width: 100vw;
+  min-height: 100vh;
+  overflow-y: hidden;
+  background: linear-gradient(to bottom right, #f9f7f7, #dbe2ef);
+  z-index: -999;
+}
+
+button {
+  cursor: pointer;
+}
+
+.custom-datatable .p-datatable-header {
+  background-color: #f9f7f7;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.custom-datatable .p-datatable-thead > tr > th {
+  background-color: #3f72af !important;
+  color: #ffffff;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+  padding-inline: 1rem;
+  padding-block: 0.2rem;
+  svg {
+    color: #f3f4f6;
+  }
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  padding: 0.4rem;
+  padding-left: 0.8rem;
+}
+
+.custom-datatable .p-datatable-tbody > tr {
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.2s ease;
+}
+
+.custom-datatable .p-datatable-tbody > tr:hover {
+  background-color: #d2e8ff;
+}
+
+.custom-datatable .p-paginator {
+  background-color: #f9f7f7;
+  border-top: 1px solid #e5e7eb;
+}
+
+.custom-datatable .p-paginator-pages .p-paginator-page {
+  border-radius: 0.5rem;
+  margin: 0 0.125rem;
+  transition: all 0.2s ease;
+}
+
+.custom-datatable .p-paginator-pages .p-paginator-page:hover {
+  background-color: #dbe2ef;
+  color: #112d4e;
+}
+
+.custom-datatable .p-paginator-pages .p-paginator-page.p-highlight {
+  background-color: #3f72af;
+  color: white;
+}
+
+.custom-datatable .p-inputtext:focus {
+  border-color: #3f72af;
+  box-shadow: 0 0 0 3px rgba(63, 114, 175, 0.1);
+  outline: none;
+}
+
+.p-inputgroup .p-inputtext {
+  width: 100%;
+}
+.p-inputtextarea {
+  width: 100%;
+}
+.p-autocomplete-input {
+  width: 100%;
+}
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* ------------------------- */
+
+.widthAdjust {
+  padding-top: 60px;
+  width: 95%;
+  padding-bottom: 36px;
+  place-self: end;
+  transition: width 0.3s ease-in-out;
+}
+
+.collapsedWidthAdjust {
+  width: 82%;
+}
+
+.activeMenu,
+.activeSubMenu {
+  background-color: black;
+  color: white;
+}
+
+.flag {
+  width: 18px;
+  height: 12px;
+  background: url("https://primefaces.org/cdn/primereact/images/flag/flags_responsive.png")
+    no-repeat;
+  background-size: 100%;
+  vertical-align: middle;
+}
+
+.flag-in {
+  background-position: 0 40.909091%;
+}
+.flag-us {
+  background-position: 0 93.38843%;
+}
+.innerBox {
+  position: relative;
+}
+.customInputField {
+  position: absolute;
+  padding-left: 0.5rem;
+  top: 13px;
+  left: 10px;
+}
+.customDropdown {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  padding-block: 1px;
+  border: none;
+  
+  .p-dropdown-trigger{
+    justify-content: start;
+    width: 1.5rem;
+  }
+
+}
+
+.customPhoneNumber{
+  padding-left: 6.5rem;
+
+}
+
+.personalInfoContainer{
+  height: calc(55vh + 50px);
+  overflow-y: auto;
+  border-radius: 5px;
+}
+.personalInfoContainer::-webkit-scrollbar-track {
+  background: #2c2c2c;  
+  border-radius: 10px;
+}
+
+.personalInfoContainer::-webkit-scrollbar-thumb {
+  background-color: #3675c3;
+
+}
+
+@media screen and (max-width: 1024px) {
+  .widthAdjust {
+    width: 100%;
+  }
+  .horizontalNavbar {
+    width: 100% !important;
+    transition: none !important;
+  }
+  .createEditUserHeader{
+    width: 100% !important;
+  }
+
+  .collapsedHorizontalNavbar {
+    width: calc(100% - 200px) !important;
+  }
+  .mediumDeviceBlackOverlay::after {
+    top: 0;
+    content: "";
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.581);
+    z-index: 2;
+  }
+
+  .verticalMenu {
+    &.verticalMenuWrap {
+      display: none;
+      transition: none !important;
+    }
+    &.CollapsedVerticalMenuWrap {
+      width: 200px !important;
+      position: relative;
+      display: block;
+    }
+  }
+}
+
+.createPostButton button {
+  background-color: #3675c3;
+  transition: all 0.2s ease-in-out;
+  &:hover {
+    background-color: #0055ff;
+  }
+}
+
+@media screen and (max-width: 810px) {
+  .createPostButton {
+    justify-content: start;
+    padding-top: 0.4rem;
+  }
+}

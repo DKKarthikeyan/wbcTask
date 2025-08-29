@@ -1,0 +1,6 @@
+export const MenuTypes={
+    TOGGLE_VERTICAL_MENU:"@@TOGGLE_VERTICAL_MENU",
+    TOGGLE_VERTICAL_SUB_MENU:"@@TOGGLE_VERTICAL_SUB_MENU",
+   
+
+} as const;

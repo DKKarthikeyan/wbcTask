@@ -1,0 +1,6 @@
+export const ProfileType={
+    INITIATE_GET_USER:"@@INITIATE_GET_USER",
+     SUCCESS_GET_USER:"@@INITIATE_GET_USER",
+      ERROR_GET_USER:"@@INITIATE_GET_USER"
+
+} as const;
